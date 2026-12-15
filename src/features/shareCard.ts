@@ -17,27 +17,23 @@ export const CARD_SIZE: Record<CardFormat, { width: number; height: number; labe
   story: { width: 1080, height: 1920, label: 'Story · 9:16' },
 };
 
-const PALETTE: Record<CardTheme, { bg: string; fg: string; muted: string; faint: string; accent: string }> = {
-  dark: { bg: '#0b0b0c', fg: '#ececea', muted: '#8b8b88', faint: '#2f2f32', accent: '#ff5b37' },
-  light: { bg: '#f6f5f2', fg: '#151514', muted: '#6b6a66', faint: '#d6d4ce', accent: '#e2401f' },
+const PALETTE: Record<CardTheme, { bg: string; fg: string; muted: string; faint: string }> = {
+  light: { bg: '#ffffff', fg: '#1b1b1a', muted: '#6f6f6c', faint: '#d9d9d6' },
+  dark: { bg: '#161615', fg: '#e9e8e4', muted: '#93928d', faint: '#3a3a38' },
 };
 
-const SANS = '"Geist Variable", system-ui, sans-serif';
-const MONO = '"Geist Mono Variable", ui-monospace, monospace';
+const SERIF = '"Newsreader Variable", Georgia, serif';
+const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
 export async function loadCardFonts(): Promise<void> {
-  await Promise.all([
-    document.fonts.load(`300 100px ${SANS}`),
-    document.fonts.load(`400 100px ${SANS}`),
-    document.fonts.load(`400 30px ${MONO}`),
-  ]);
+  await Promise.all([document.fonts.load(`360 100px ${SERIF}`), document.fonts.load(`400 40px ${SERIF}`)]);
 }
 
 export function cardCaption(now: Temporal.ZonedDateTime): string {
   const year = progress(periodSpan('year', now), now.toInstant());
   const cal = yearCalendar(now.toPlainDate());
   const left = cal.daysRemaining;
-  return `${cal.year} is ${formatPercent(year.ratio, 2)}% complete. ${left} ${left === 1 ? 'day' : 'days'} to go.`;
+  return `${formatPercent(year.ratio, 2)}% of ${cal.year} has passed. ${left} ${left === 1 ? 'day' : 'days'} left.`;
 }
 
 /**
@@ -66,68 +62,77 @@ export function drawShareCard(
   ctx.fillStyle = c.bg;
   ctx.fillRect(0, 0, W, H);
   ctx.textBaseline = 'alphabetic';
+  const left = cal.daysRemaining;
 
   // Header and footer.
-  ctx.font = `400 28px ${MONO}`;
-  ctx.fillStyle = c.muted;
+  ctx.fillStyle = c.fg;
   ctx.textAlign = 'left';
-  ctx.fillText('jornada temporal', pad, pad + 20);
+  ctx.font = `500 34px ${SERIF}`;
+  ctx.fillText('Jornada Temporal', pad, pad + 24);
+  ctx.fillStyle = c.muted;
   ctx.textAlign = 'right';
-  ctx.fillText(today.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), W - pad, pad + 20);
+  ctx.font = `400 28px ${SANS}`;
+  ctx.fillText(today.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), W - pad, pad + 24);
 
   ctx.textAlign = 'left';
   ctx.fillText(`Day ${cal.dayOfYear} of ${cal.daysInYear}`, pad, H - pad);
   ctx.textAlign = 'right';
-  ctx.fillText(`${cal.daysRemaining} ${cal.daysRemaining === 1 ? 'day' : 'days'} to go`, W - pad, H - pad);
+  ctx.fillText(`${left} ${left === 1 ? 'day' : 'days'} left`, W - pad, H - pad);
 
   // Content stack, vertically centred between header and footer.
-  const heroSize = 260;
+  const heroSize = 250;
   const gridCell = inner / 54;
   const gridH = gridCell * 7;
-  const rowGap = 76;
-  const blocks = heroSize * 0.78 + 40 + 44 + 110 + gridH + 110 + rowGap * 2 + 10;
-  let y = (H - blocks) / 2 + heroSize * 0.78;
+  const rowGap = 74;
+  const blocks = heroSize * 0.74 + 84 + 100 + gridH + 110 + rowGap * 2;
+  let y = (H - blocks) / 2 + heroSize * 0.74;
 
   // Hero figure: integer dominant, decimals receding.
   const [int = '0', frac = '00'] = formatPercent(ratioOf('year'), 2).split('.');
   ctx.textAlign = 'left';
   ctx.fillStyle = c.fg;
-  ctx.font = `300 ${heroSize}px ${SANS}`;
-  ctx.fillText(int, pad - 8, y);
-  let x = pad - 8 + ctx.measureText(int).width;
+  ctx.font = `360 ${heroSize}px ${SERIF}`;
+  ctx.fillText(int, pad - 6, y);
+  const x = pad - 6 + ctx.measureText(int).width;
   ctx.fillStyle = c.muted;
-  ctx.font = `300 ${heroSize * 0.42}px ${SANS}`;
-  ctx.fillText(`.${frac}%`, x + 6, y);
+  ctx.font = `360 ${heroSize * 0.5}px ${SERIF}`;
+  ctx.fillText(`.${frac}%`, x + 4, y);
 
-  y += 40 + 44;
-  ctx.fillStyle = c.fg;
-  ctx.font = `400 44px ${SANS}`;
-  ctx.fillText(`of ${cal.year} has passed.`, pad, y);
+  y += 84;
+  ctx.font = `400 38px ${SANS}`;
+  ctx.fillText(`of ${cal.year} has passed`, pad, y);
 
-  // Year grid.
-  y += 110 - gridCell;
+  // Year grid; today is a ring, not a colour.
+  y += 100 - gridCell;
   const offset = weekOffset(cal.firstDay, weekStart);
-  const r = gridCell * 0.3;
+  const r = gridCell * 0.28;
   for (let i = 0; i < cal.daysInYear; i++) {
     const pos = offset + i;
     const cx = pad + Math.floor(pos / 7) * gridCell + gridCell / 2;
     const cy = y + (pos % 7) * gridCell + gridCell / 2;
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
     if (i === cal.dayOfYear - 1) {
-      ctx.fillStyle = c.accent;
+      ctx.arc(cx, cy, r * 0.62, 0, Math.PI * 2);
+      ctx.fillStyle = c.fg;
       ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+      ctx.strokeStyle = c.fg;
+      ctx.lineWidth = 2;
+      ctx.stroke();
     } else if (i < cal.dayOfYear - 1) {
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fillStyle = c.fg;
       ctx.fill();
     } else {
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.strokeStyle = c.faint;
       ctx.lineWidth = 2;
       ctx.stroke();
     }
   }
 
-  // Period lines (the day is omitted: it depends on the export time).
+  // Period lines (the day is left out: it depends on the export time).
   y += gridH + 110;
   const rows: [string, Period][] = [
     ['Week', 'week'],
@@ -135,27 +140,22 @@ export function drawShareCard(
     ['Year', 'year'],
   ];
   const labelW = 150;
-  const pctW = 170;
+  const pctW = 160;
   const lineX = pad + labelW;
   const lineW = inner - labelW - pctW;
   rows.forEach(([label, period], k) => {
     const ry = y + k * rowGap;
     const ratio = ratioOf(period);
     ctx.textAlign = 'left';
-    ctx.fillStyle = c.muted;
+    ctx.fillStyle = c.fg;
     ctx.font = `400 30px ${SANS}`;
     ctx.fillText(label, pad, ry);
     ctx.fillStyle = c.faint;
-    ctx.fillRect(lineX, ry - 11, lineW, 3);
+    ctx.fillRect(lineX, ry - 10, lineW, 2);
     ctx.fillStyle = c.fg;
-    ctx.fillRect(lineX, ry - 11, lineW * ratio, 3);
-    ctx.fillStyle = c.accent;
-    ctx.beginPath();
-    ctx.arc(lineX + lineW * ratio, ry - 9.5, 7, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(lineX, ry - 10.5, lineW * ratio, 3);
+    ctx.fillRect(lineX + lineW * ratio - 1, ry - 20, 2, 22);
     ctx.textAlign = 'right';
-    ctx.fillStyle = c.fg;
-    ctx.font = `400 30px ${MONO}`;
     ctx.fillText(`${formatPercent(ratio, 2)}%`, W - pad, ry);
   });
 }

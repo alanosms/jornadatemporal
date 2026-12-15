@@ -2,7 +2,7 @@
   "name": "jornadatemporal",
   "private": true,
   "version": "1.0.0",
-  "description": "A quiet, private way to see time pass — day, week, month, year, life and the spans in between.",
+  "description": "See how much of the day, week, month, year and life has passed. Runs in the browser.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -17,8 +17,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "temporal-polyfill": "^1.0.9"

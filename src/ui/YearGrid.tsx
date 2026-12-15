@@ -7,7 +7,7 @@ interface Props {
 }
 
 const CELL = 12;
-const R = 3.6;
+const R = 3.4;
 const TOP = 18;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -103,7 +103,8 @@ export function YearGrid({ today, weekStart }: Props) {
         ))}
         <path d={past} className="dot dot--past" />
         <path d={future} className="dot dot--future" />
-        <circle cx={t.cx} cy={t.cy} r={R + 0.4} className="dot dot--today" />
+        <circle cx={t.cx} cy={t.cy} r={R - 1.2} className="dot dot--past" />
+        <circle cx={t.cx} cy={t.cy} r={R + 1.4} className="dot dot--today" />
         {selected !== null && <circle cx={a.cx} cy={a.cy} r={R + 2.2} className="dot__focus" />}
       </svg>
       <figcaption id="yeargrid-readout" className="readout" aria-live="polite">
@@ -111,7 +112,7 @@ export function YearGrid({ today, weekStart }: Props) {
         <span className="readout__sep">·</span>
         <span>{info.day}</span>
         <span className="readout__sep">·</span>
-        <span className={info.rel === 'today' ? 'accent' : undefined}>{info.rel}</span>
+        <span className={info.rel === 'today' ? 'strong' : undefined}>{info.rel}</span>
       </figcaption>
     </figure>
   );

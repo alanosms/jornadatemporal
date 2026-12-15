@@ -30,12 +30,9 @@ export function NowView() {
 
   return (
     <section aria-labelledby="now-title" className="view">
-      <p className="eyebrow">
-        <span>{dateline}</span>
-        <span className="eyebrow__sep">·</span>
-        <time className="num">{clock}</time>
-        <span className="eyebrow__sep">·</span>
-        <span>{timeZone.replace(/_/g, ' ')}</span>
+      <p className="dateline">
+        {dateline}, <time className="num">{clock}</time>
+        <span className="muted"> · {timeZone.replace(/_/g, ' ')}</span>
       </p>
 
       <h1 id="now-title" className="hero">
@@ -47,18 +44,18 @@ export function NowView() {
 
       <dl className="stats">
         <div>
-          <dt>Day</dt>
+          <dt>Day of the year</dt>
           <dd className="num">
             {cal.dayOfYear}
             <span className="muted"> / {cal.daysInYear}</span>
           </dd>
         </div>
         <div>
-          <dt>Behind</dt>
+          <dt>Days gone</dt>
           <dd className="num">{cal.daysElapsed}</dd>
         </div>
         <div>
-          <dt>Ahead</dt>
+          <dt>Days left</dt>
           <dd className="num">{cal.daysRemaining}</dd>
         </div>
       </dl>
@@ -67,7 +64,7 @@ export function NowView() {
 
       <div className="actions">
         <button type="button" className="button" onClick={() => setSharing(true)}>
-          Export today as image
+          Save today as an image
         </button>
       </div>
 

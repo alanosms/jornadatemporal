@@ -21,9 +21,8 @@ export function App() {
         Skip to content
       </a>
       <header className="masthead">
-        <a className="wordmark" href={href('now')} aria-label="Jornada Temporal, home">
-          <span className="wordmark__dot" aria-hidden="true" />
-          jornada temporal
+        <a className="wordmark" href={href('now')}>
+          Jornada Temporal
         </a>
         <nav aria-label="Views" className="nav">
           {NAV.map(([name, label]) => (
@@ -48,8 +47,8 @@ export function App() {
       </main>
 
       <footer className="footer">
-        <span>Runs entirely in your browser. Nothing leaves this device.</span>
-        <a href="https://github.com/alanosms/jornadatemporal">Source</a>
+        <span>Everything you enter is saved only in this browser.</span>
+        <a href="https://github.com/alanosms/jornadatemporal">Source code</a>
       </footer>
 
       {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}

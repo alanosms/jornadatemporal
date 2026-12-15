@@ -63,14 +63,14 @@ export function LifeGrid({ life }: { readonly life: LifeInWeeks }) {
           ))}
         <path d={past} className="cell cell--past" />
         <path d={future} className="cell cell--future" />
-        {showNow && <rect x={nowX} y={nowY} width={S} height={S} className="cell cell--now" />}
+        {showNow && <rect x={nowX - 0.75} y={nowY - 0.75} width={S + 1.5} height={S + 1.5} className="cell cell--now" />}
       </svg>
       <figcaption className="readout" aria-live="polite">
         <span>Age {age}</span>
         <span className="readout__sep">·</span>
         <span>Week {week} of 52</span>
         <span className="readout__sep">·</span>
-        <span className={delta === 0 ? 'accent' : undefined}>
+        <span className={delta === 0 ? 'strong' : undefined}>
           {delta === 0 ? 'this week' : delta < 0 ? `${-delta} weeks ago` : `in ${delta} weeks`}
         </span>
       </figcaption>

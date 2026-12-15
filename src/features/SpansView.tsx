@@ -119,8 +119,8 @@ export function SpansView({ params }: { params: URLSearchParams }) {
         Spans
       </h1>
       <p className="lede">
-        Any stretch of time with a beginning and an end: a trip, a project, a season, a promise. A countdown is just a
-        span you are inside of.
+        The time between two dates: a trip, a project, a deadline. Each span has its own link, so you can send it to
+        someone.
       </p>
 
       {shared && !shared.ok && (
@@ -131,7 +131,7 @@ export function SpansView({ params }: { params: URLSearchParams }) {
 
       {sharedDraft && (
         <div className="shared">
-          <p className="eyebrow">Shared with you</p>
+          <h2 className="form__title">Shared with you</h2>
           <ul className="spans">
             <SpanItem
               draft={sharedDraft}
@@ -172,11 +172,11 @@ export function SpansView({ params }: { params: URLSearchParams }) {
           ))}
         </ul>
       ) : (
-        !sharedDraft && <p className="empty">No spans yet. Add one below — it stays in this browser.</p>
+        !sharedDraft && <p className="empty">Nothing here yet.</p>
       )}
 
       <form className="form" onSubmit={submit} noValidate>
-        <h2 className="form__title">New span</h2>
+        <h2 className="form__title">Add a span</h2>
         <div className="form__grid">
           <label className="field field--wide">
             <span className="field__label">Name</span>
@@ -194,7 +194,7 @@ export function SpansView({ params }: { params: URLSearchParams }) {
         <label className="check">
           <input type="checkbox" checked={pin} onChange={(e) => setPin(e.target.checked)} />
           <span>
-            Pin to {timeZone.replace(/_/g, ' ')} <span className="muted">— otherwise each viewer reads it in their own zone</span>
+            Use {timeZone.replace(/_/g, ' ')} for everyone <span className="muted">(otherwise each person sees it in their own time zone)</span>
           </span>
         </label>
         {error && (

@@ -12,7 +12,7 @@ export function ShareDialog({ now, weekStart, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [format, setFormat] = useState<CardFormat>('post');
-  const [theme, setTheme] = useState<CardTheme>('dark');
+  const [theme, setTheme] = useState<CardTheme>('light');
   const [copied, setCopied] = useState(false);
   // Freeze the moment the dialog opened so the preview and the file match.
   const [moment] = useState(now);
@@ -59,7 +59,7 @@ export function ShareDialog({ now, weekStart, onClose }: Props) {
   return (
     <dialog ref={dialogRef} className="dialog dialog--share" aria-labelledby="share-title" onClose={onClose}>
       <header className="dialog__head">
-        <h2 id="share-title">Today, as an image</h2>
+        <h2 id="share-title">Image of today</h2>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
           ×
         </button>
@@ -83,7 +83,7 @@ export function ShareDialog({ now, weekStart, onClose }: Props) {
 
           <fieldset className="segmented">
             <legend>Theme</legend>
-            {(['dark', 'light'] as const).map((t) => (
+            {(['light', 'dark'] as const).map((t) => (
               <label key={t}>
                 <input type="radio" name="card-theme" checked={theme === t} onChange={() => setTheme(t)} />
                 <span>{t === 'dark' ? 'Dark' : 'Light'}</span>
@@ -104,7 +104,7 @@ export function ShareDialog({ now, weekStart, onClose }: Props) {
               {copied ? 'Copied' : 'Copy caption'}
             </button>
           </div>
-          <p className="hint">Generated in your browser. {CARD_SIZE[format].width}×{CARD_SIZE[format].height}px.</p>
+          <p className="hint">{CARD_SIZE[format].width} × {CARD_SIZE[format].height} px, created on this device.</p>
         </div>
       </div>
     </dialog>

@@ -58,7 +58,7 @@ export function LifeView() {
         <input type="number" inputMode="numeric" min={1} max={120} value={yearsInput} onChange={(e) => setYearsInput(e.target.value)} />
       </label>
       <button type="submit" className="button button--primary">
-        {birth ? 'Update' : 'Show my weeks'}
+        {birth ? 'Update' : 'Show'}
       </button>
       {error && (
         <p className="error" role="alert">
@@ -75,11 +75,10 @@ export function LifeView() {
           Life in weeks
         </h1>
         <p className="lede">
-          Each row is one year of your life, each mark one week. It is not meant to be morbid — only to make the weeks
-          visible enough to choose what goes into them.
+          One row for each year of life, one square for each week, up to the lifespan you choose.
         </p>
         {form}
-        <p className="hint">Your birth date is stored only in this browser and never leaves this device.</p>
+        <p className="hint">Your birth date is saved only in this browser.</p>
       </section>
     );
   }
@@ -106,7 +105,7 @@ export function LifeView() {
       </dl>
       <LifeGrid life={life} />
       <details className="details">
-        <summary>Change or forget</summary>
+        <summary>Change dates</summary>
         {form}
         <button
           type="button"
@@ -116,7 +115,7 @@ export function LifeView() {
             setBirthInput('');
           }}
         >
-          Forget my birth date
+          Remove my birth date
         </button>
       </details>
     </section>
